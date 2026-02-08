@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="controls">
+    <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Search tracks..." />
+        <button id="search-btn">Search</button>
+    </div>
+
+    <div class="filters">
+        <select id="genre-filter">
+            <option value="">All Genres</option>
+        </select>
+        <select id="mood-filter">
+            <option value="">All Moods</option>
+        </select>
+        <label class="checkbox-label">
+            <input type="checkbox" id="downloaded-filter" /> Downloaded only
+        </label>
+    </div>
+
+    <div class="actions">
+        <button id="scrape-btn" class="btn-primary">Scrape New Tracks</button>
+        <button id="download-selected-btn" class="btn-secondary" disabled>Download Selected</button>
+        <button id="select-all-btn" class="btn-secondary">Select All</button>
+    </div>
+</div>
+
+<div id="status-bar" class="hidden"></div>
+
+<div id="track-list">
+    <table>
+        <thead>
+            <tr>
+                <th class="col-check"><input type="checkbox" id="check-all" /></th>
+                <th class="col-play"></th>
+                <th class="col-title">Title</th>
+                <th class="col-artist">Artist</th>
+                <th class="col-genre">Genre</th>
+                <th class="col-mood">Mood</th>
+                <th class="col-bpm">BPM</th>
+                <th class="col-duration">Duration</th>
+                <th class="col-status">Status</th>
+                <th class="col-actions">Actions</th>
+            </tr>
+        </thead>
+        <tbody id="tracks-body">
+        </tbody>
+    </table>
+</div>
+
+<div class="pagination" id="pagination"></div>
+{% endblock %}

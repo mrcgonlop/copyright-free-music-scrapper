@@ -1,0 +1,6 @@
+download_root: "./downloads"
+database_url: "sqlite:///music_library.db"
+host: "127.0.0.1"
+port: 8000
+request_delay_seconds: 1.0
+download_concurrency: 3
